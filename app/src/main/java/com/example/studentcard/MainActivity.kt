@@ -7,6 +7,7 @@ import android.view.MotionEvent
 import android.view.View
 import android.widget.FrameLayout
 import android.widget.ImageView
+import android.widget.LinearLayout
 import android.widget.Toast
 import com.example.studentcard.card.StudentCardBinder
 import com.example.studentcard.navigation.SettingsNavigator
@@ -31,6 +32,9 @@ class MainActivity : android.app.Activity() {
         val settingsIcon = findViewById<ImageView>(R.id.settingsIcon)
         val themeSwitch = findViewById<FrameLayout>(R.id.themeSwitch)
         val themeThumb = findViewById<FrameLayout>(R.id.themeThumb)
+        val portalButton = findViewById<FrameLayout>(R.id.portalButton)
+        val portalMenu = findViewById<LinearLayout>(R.id.portalMenu)
+        val portalArrow = findViewById<ImageView>(R.id.portalArrow)
 
         theme = ThemeSwitchAnimator(
             findViewById(R.id.mainRoot), findViewById(R.id.pageTitle),
@@ -38,6 +42,21 @@ class MainActivity : android.app.Activity() {
             settingsButton, settingsIcon, themeSwitch, themeThumb,
             findViewById(R.id.thumbIcon), findViewById(R.id.sunIcon), findViewById(R.id.moonIcon)
         ) { updateSystemBars(it) }
+
+        portalButton.setOnClickListener {
+            val expand = portalMenu.visibility != View.VISIBLE
+            if (expand) {
+                portalMenu.visibility = View.VISIBLE
+                portalMenu.alpha = 0f
+                portalMenu.translationY = -dp(6)
+                portalMenu.animate().alpha(1f).translationY(0f).setDuration(180).start()
+            } else {
+                portalMenu.animate().alpha(0f).translationY(-dp(6)).setDuration(140)
+                    .withEndAction { portalMenu.visibility = View.GONE }
+                    .start()
+            }
+            portalArrow.animate().rotation(if (expand) 180f else 0f).setDuration(180).start()
+        }
 
         settings = SettingsNavigator(this, settingsIcon)
         card = StudentCardBinder({ findViewById(it) }) { findViewById(R.id.studentCard) }
@@ -125,7 +144,6 @@ class MainActivity : android.app.Activity() {
         val page = if (dark) ThemeColors.darkPage else ThemeColors.lightPage
         window.statusBarColor = page
         window.navigationBarColor = page
-
         val lightFlags = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or
             if (Build.VERSION.SDK_INT >= 26) View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR else 0
         window.decorView.systemUiVisibility = if (dark) {
