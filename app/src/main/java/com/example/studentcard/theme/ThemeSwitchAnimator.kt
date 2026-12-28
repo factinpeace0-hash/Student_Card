@@ -17,7 +17,6 @@ import com.example.studentcard.R
 
 class ThemeSwitchAnimator(
     private val root: View,
-    private val title: TextView,
     private val portal: TextView,
     private val identity: TextView,
     private val settingsButton: View,
@@ -54,12 +53,17 @@ class ThemeSwitchAnimator(
         if (isAnimating) return
         val dark = !wasDark
         isAnimating = true
+        var barsUpdated = false
 
         val colors = ValueAnimator.ofFloat(if (dark) 0f else 1f, if (dark) 1f else 0f).apply {
             addUpdateListener {
                 val progress = it.animatedValue as Float
                 applyColors(progress)
-                onThemeChanged(progress >= 0.5f)
+                val crossedMidpoint = progress >= 0.5f
+                if (crossedMidpoint != barsUpdated) {
+                    barsUpdated = crossedMidpoint
+                    onThemeChanged(crossedMidpoint)
+                }
             }
         }
 
@@ -104,7 +108,6 @@ class ThemeSwitchAnimator(
         fun mix(light: Int, dark: Int) = blend(light, dark, progress)
 
         root.setBackgroundColor(mix(ThemeColors.lightPage, ThemeColors.darkPage))
-        title.setTextColor(mix(ThemeColors.lightPrimary, ThemeColors.darkPrimary))
         portal.setTextColor(mix(ThemeColors.lightMuted, ThemeColors.darkMuted))
         identity.setTextColor(mix(ThemeColors.lightMuted, ThemeColors.darkMuted))
 
