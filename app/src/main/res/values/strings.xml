@@ -44,4 +44,5 @@
     <string name="enter_semester">For example, 1st Semester</string>
     <string name="enter_session">For example, 2026 - 2028</string>
     <string name="save_changes">Save changes</string>
+    <string name="default_student_avatar">Default student avatar</string>
 </resources>
