@@ -18,7 +18,7 @@
                     <TextView android:id="@+id/portalLabel" android:layout_width="wrap_content"
                         android:layout_height="match_parent" android:gravity="center_vertical"
                         android:text="@string/student_portal" android:textColor="#F7F4EC"
-                        android:textSize="13sp" android:textStyle="bold" />
+                        android:textSize="14sp" android:textStyle="bold" />
                     <ImageView android:id="@+id/portalArrow" android:layout_width="18dp"
                         android:layout_height="18dp" android:layout_gravity="end|center_vertical"
                         android:src="@drawable/ic_chevron_down" android:tint="#F7F4EC" />
