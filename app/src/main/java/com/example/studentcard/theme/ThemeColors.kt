@@ -3,6 +3,7 @@ package com.example.studentcard.theme
 import android.graphics.Color
 
 object ThemeColors {
+    // Single source of truth for app-wide theme and card colors.
     // PAGE BACKGROUNDS
     val lightPage = Color.rgb(244, 242, 237)
     val darkPage = Color.rgb(17, 24, 35)
