@@ -54,9 +54,6 @@
             </LinearLayout>
         </LinearLayout>
 
-        <TextView android:id="@+id/pageTitle" android:layout_width="wrap_content"
-            android:layout_height="0dp" android:visibility="gone"
-            android:text="@string/my_student_card" />
         <TextView android:id="@+id/digitalIdentityLabel" android:layout_width="wrap_content"
             android:layout_height="wrap_content" android:layout_marginTop="24dp"
             android:text="@string/digital_identity" android:textColor="@color/text_muted"
