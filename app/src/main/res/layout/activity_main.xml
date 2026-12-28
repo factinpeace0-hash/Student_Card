@@ -1,64 +1,146 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/mainRoot" android:layout_width="match_parent"
-    android:layout_height="match_parent" android:background="@color/page_background"
+    android:id="@+id/mainRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/page_background"
     android:fillViewport="true">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:orientation="vertical" android:padding="22dp">
 
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:gravity="center_vertical" android:orientation="vertical">
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:gravity="center_vertical" android:orientation="horizontal">
-                <FrameLayout android:id="@+id/portalButton" android:layout_width="0dp"
-                    android:layout_height="44dp" android:layout_weight="1"
-                    android:layout_marginEnd="8dp" android:background="@drawable/theme_switch_track"
-                    android:clickable="true" android:focusable="true" android:paddingStart="14dp"
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="22dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <FrameLayout
+                    android:id="@+id/portalButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="44dp"
+                    android:layout_marginEnd="8dp"
+                    android:background="@drawable/theme_switch_track"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:minWidth="132dp"
+                    android:paddingStart="14dp"
                     android:paddingEnd="12dp">
-                    <TextView android:id="@+id/portalLabel" android:layout_width="wrap_content"
-                        android:layout_height="match_parent" android:gravity="center_vertical"
-                        android:text="@string/student_portal" android:textColor="@color/navy"
-                        android:textSize="14sp" android:textStyle="bold" />
-                    <ImageView android:id="@+id/portalArrow" android:layout_width="16dp"
-                        android:layout_height="16dp" android:layout_gravity="end|center_vertical"
-                        android:contentDescription="@null" android:src="@drawable/ic_chevron_down"
+
+                    <TextView
+                        android:id="@+id/portalLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:gravity="center_vertical"
+                        android:paddingEnd="24dp"
+                        android:text="@string/student_portal"
+                        android:textColor="@color/navy"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <ImageView
+                        android:id="@+id/portalArrow"
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:layout_gravity="end|center_vertical"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_chevron_down"
                         android:tint="@color/navy" />
                 </FrameLayout>
+
                 <include layout="@layout/view_theme_switch" />
-                <FrameLayout android:id="@+id/menuButton" android:layout_width="44dp"
-                    android:layout_height="44dp" android:layout_marginStart="8dp"
-                    android:background="@drawable/button_outline" android:clickable="true"
-                    android:contentDescription="@string/settings" android:focusable="true">
-                    <ImageView android:id="@+id/settingsIcon" android:layout_width="22dp"
-                        android:layout_height="22dp" android:layout_gravity="center"
-                        android:contentDescription="@null" android:src="@drawable/ic_settings"
+
+                <FrameLayout
+                    android:id="@+id/menuButton"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/button_outline"
+                    android:clickable="true"
+                    android:contentDescription="@string/settings"
+                    android:focusable="true">
+
+                    <ImageView
+                        android:id="@+id/settingsIcon"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_settings"
                         android:tint="@color/navy" />
                 </FrameLayout>
             </LinearLayout>
-            <LinearLayout android:id="@+id/portalMenu" android:layout_width="match_parent"
-                android:layout_height="wrap_content" android:layout_marginTop="8dp"
-                android:background="@drawable/portal_menu_background" android:orientation="vertical"
-                android:padding="6dp" android:visibility="gone">
-                <TextView android:layout_width="match_parent" android:layout_height="42dp"
-                    android:background="@drawable/portal_active_item" android:gravity="center_vertical"
-                    android:paddingStart="14dp" android:text="@string/my_student_card"
-                    android:textColor="#F7F4EC" android:textSize="14sp" android:textStyle="bold" />
-                <TextView android:layout_width="match_parent" android:layout_height="42dp"
-                    android:gravity="center_vertical" android:paddingStart="14dp"
-                    android:text="@string/attendance" android:textColor="#AAB5C3" android:textSize="14sp" />
-                <TextView android:layout_width="match_parent" android:layout_height="42dp"
-                    android:gravity="center_vertical" android:paddingStart="14dp"
-                    android:text="@string/marks" android:textColor="#AAB5C3" android:textSize="14sp" />
-                <TextView android:layout_width="match_parent" android:layout_height="42dp"
-                    android:gravity="center_vertical" android:paddingStart="14dp"
-                    android:text="@string/course_info" android:textColor="#AAB5C3" android:textSize="14sp" />
+
+            <LinearLayout
+                android:id="@+id/portalMenu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/portal_menu_background"
+                android:orientation="vertical"
+                android:padding="6dp"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="42dp"
+                    android:background="@drawable/portal_active_item"
+                    android:gravity="center_vertical"
+                    android:paddingStart="14dp"
+                    android:text="@string/my_student_card"
+                    android:textColor="#F7F4EC"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="42dp"
+                    android:gravity="center_vertical"
+                    android:paddingStart="14dp"
+                    android:text="@string/attendance"
+                    android:textColor="#AAB5C3"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="42dp"
+                    android:gravity="center_vertical"
+                    android:paddingStart="14dp"
+                    android:text="@string/marks"
+                    android:textColor="#AAB5C3"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="42dp"
+                    android:gravity="center_vertical"
+                    android:paddingStart="14dp"
+                    android:text="@string/course_info"
+                    android:textColor="#AAB5C3"
+                    android:textSize="14sp" />
             </LinearLayout>
         </LinearLayout>
 
-        <TextView android:id="@+id/digitalIdentityLabel" android:layout_width="wrap_content"
-            android:layout_height="wrap_content" android:layout_marginTop="24dp"
-            android:text="@string/digital_identity" android:textColor="@color/text_muted"
-            android:textSize="11sp" android:textStyle="bold" android:letterSpacing="0.12" />
+        <TextView
+            android:id="@+id/digitalIdentityLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:letterSpacing="0.12"
+            android:text="@string/digital_identity"
+            android:textColor="@color/text_muted"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+
         <include layout="@layout/view_student_card" />
     </LinearLayout>
 </ScrollView>
