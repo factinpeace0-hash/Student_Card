@@ -2,7 +2,9 @@ package com.example.studentcard
 
 import android.content.Intent
 import android.os.Bundle
+import android.os.Build
 import android.view.MotionEvent
+import android.view.View
 import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.Toast
@@ -24,6 +26,7 @@ class MainActivity : android.app.Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+
         val settingsButton = findViewById<FrameLayout>(R.id.menuButton)
         val settingsIcon = findViewById<ImageView>(R.id.settingsIcon)
         val themeSwitch = findViewById<FrameLayout>(R.id.themeSwitch)
@@ -35,16 +38,18 @@ class MainActivity : android.app.Activity() {
             settingsButton, settingsIcon, themeSwitch, themeThumb,
             findViewById(R.id.thumbIcon), findViewById(R.id.sunIcon), findViewById(R.id.moonIcon)
         ) { updateSystemBars(it) }
+
         settings = SettingsNavigator(this, settingsIcon)
         card = StudentCardBinder { findViewById(it) }
-        student = Student("Haseeb Gondal", "007", "UCP", "Computer Science",
-            "ADP Computer Science", "3rd Semester", "2025-27")
+        student = Student(
+            "Haseeb Gondal", "007", "UCP", "Computer Science",
+            "ADP Computer Science", "3rd Semester", "2025-27"
+        )
 
         theme.applyTheme(ThemeState.isDark)
         updateSystemBars(ThemeState.isDark)
-        themeSwitch.setOnClickListener { toggleTheme() }
 
-        val swipeListener = android.view.View.OnTouchListener { view, event ->
+        val swipeListener = View.OnTouchListener { _, event ->
             when (event.actionMasked) {
                 MotionEvent.ACTION_DOWN -> {
                     swipeStartX = event.rawX
@@ -55,8 +60,10 @@ class MainActivity : android.app.Activity() {
                 MotionEvent.ACTION_MOVE -> {
                     val distance = event.rawX - swipeStartX
                     if (abs(distance) > dp(8)) swipeMoved = true
-                    if (swipeMoved) themeThumb.translationX =
-                        (swipeStartThumbX + distance).coerceIn(0f, dp(48))
+                    if (swipeMoved) {
+                        themeThumb.translationX =
+                            (swipeStartThumbX + distance).coerceIn(0f, dp(48))
+                    }
                     true
                 }
                 MotionEvent.ACTION_UP -> {
@@ -76,6 +83,7 @@ class MainActivity : android.app.Activity() {
                 else -> false
             }
         }
+
         themeSwitch.setOnTouchListener(swipeListener)
         themeThumb.setOnTouchListener(swipeListener)
         settingsButton.setOnClickListener { settings.open(student) }
@@ -98,32 +106,32 @@ class MainActivity : android.app.Activity() {
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode == SettingsNavigator.REQUEST_EDIT && resultCode == RESULT_OK && data != null) {
-            student = Student(
-                data.getStringExtra("name") ?: student.name,
-                data.getStringExtra("registrationNumber") ?: student.registrationNumber,
-                data.getStringExtra("university") ?: student.university,
-                data.getStringExtra("department") ?: student.department,
-                data.getStringExtra("program") ?: student.program,
-                data.getStringExtra("semester") ?: student.semester,
-                data.getStringExtra("session") ?: student.session
-            )
-            card.show(student)
-            Toast.makeText(this, R.string.student_updated, Toast.LENGTH_SHORT).show()
-        }
+        if (requestCode != SettingsNavigator.REQUEST_EDIT || resultCode != RESULT_OK || data == null) return
+
+        student = Student(
+            data.getStringExtra("name") ?: student.name,
+            data.getStringExtra("registrationNumber") ?: student.registrationNumber,
+            data.getStringExtra("university") ?: student.university,
+            data.getStringExtra("department") ?: student.department,
+            data.getStringExtra("program") ?: student.program,
+            data.getStringExtra("semester") ?: student.semester,
+            data.getStringExtra("session") ?: student.session
+        )
+        card.show(student)
+        Toast.makeText(this, R.string.student_updated, Toast.LENGTH_SHORT).show()
     }
 
     private fun updateSystemBars(dark: Boolean) {
         val page = if (dark) ThemeColors.darkPage else ThemeColors.lightPage
         window.statusBarColor = page
         window.navigationBarColor = page
-        var flags = window.decorView.systemUiVisibility
-        flags = if (dark) flags and android.view.View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR.inv()
-        else flags or android.view.View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
-        if (android.os.Build.VERSION.SDK_INT >= 26) {
-            flags = if (dark) flags and android.view.View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR.inv()
-            else flags or android.view.View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
+
+        val lightFlags = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or
+            if (Build.VERSION.SDK_INT >= 26) View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR else 0
+        window.decorView.systemUiVisibility = if (dark) {
+            window.decorView.systemUiVisibility and lightFlags.inv()
+        } else {
+            window.decorView.systemUiVisibility or lightFlags
         }
-        window.decorView.systemUiVisibility = flags
     }
 }
