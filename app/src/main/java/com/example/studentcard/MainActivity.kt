@@ -44,7 +44,7 @@ class MainActivity : android.app.Activity() {
         updateSystemBars(ThemeState.isDark)
         themeSwitch.setOnClickListener { toggleTheme() }
 
-        val swipeListener = { view: android.view.View, event: MotionEvent ->
+        val swipeListener = android.view.View.OnTouchListener { view, event ->
             when (event.actionMasked) {
                 MotionEvent.ACTION_DOWN -> {
                     swipeStartX = event.rawX
