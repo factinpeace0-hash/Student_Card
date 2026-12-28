@@ -27,6 +27,7 @@ class MainActivity : android.app.Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+        ResponsiveLayout.apply(this, R.id.mainRoot, R.id.mainContent, compactHeader = true)
 
         val settingsButton = findViewById<FrameLayout>(R.id.menuButton)
         val settingsIcon = findViewById<ImageView>(R.id.settingsIcon)
