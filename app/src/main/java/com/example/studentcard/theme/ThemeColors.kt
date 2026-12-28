@@ -30,7 +30,7 @@ object ThemeColors {
     val cardGradients = arrayOf(
         intArrayOf(Color.rgb(23, 43, 69), Color.rgb(49, 76, 105)),
         intArrayOf(Color.rgb(91, 39, 58), Color.rgb(143, 67, 83)),
-        intArrayOf(35, 75, 67).map { it }.let { intArrayOf(Color.rgb(35, 75, 67), Color.rgb(67, 117, 99)) },
+        intArrayOf(Color.rgb(35, 75, 67), Color.rgb(67, 117, 99)),
         intArrayOf(Color.rgb(57, 49, 91), Color.rgb(99, 83, 145)),
         intArrayOf(Color.rgb(31, 82, 96), Color.rgb(60, 126, 139))
     )
