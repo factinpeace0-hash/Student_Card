@@ -1,48 +1,90 @@
 package com.example.studentcard
+
 import android.content.Intent
 import android.os.Bundle
-import android.widget.*
+import android.view.MotionEvent
+import android.widget.FrameLayout
+import android.widget.ImageView
+import android.widget.Toast
 import com.example.studentcard.card.StudentCardBinder
-import com.example.studentcard.editor.EditorTheme
 import com.example.studentcard.navigation.SettingsNavigator
 import com.example.studentcard.theme.ThemeColors
 import com.example.studentcard.theme.ThemeSwitchAnimator
+import kotlin.math.abs
 
 class MainActivity : android.app.Activity() {
     private lateinit var student: Student
     private lateinit var theme: ThemeSwitchAnimator
     private lateinit var settings: SettingsNavigator
     private lateinit var card: StudentCardBinder
+    private var swipeStartX = 0f
+    private var swipeStartThumbX = 0f
+    private var swipeMoved = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
-        val settingsButton = findViewById<ImageButton>(R.id.menuButton)
+        val settingsButton = findViewById<FrameLayout>(R.id.menuButton)
+        val settingsIcon = findViewById<ImageView>(R.id.settingsIcon)
+        val themeSwitch = findViewById<FrameLayout>(R.id.themeSwitch)
+        val themeThumb = findViewById<FrameLayout>(R.id.themeThumb)
+
         theme = ThemeSwitchAnimator(
             findViewById(R.id.mainRoot), findViewById(R.id.pageTitle),
             findViewById(R.id.portalLabel), findViewById(R.id.digitalIdentityLabel),
-            findViewById(R.id.bottomHint), settingsButton,
-            findViewById(R.id.themeSwitch), findViewById(R.id.themeThumb),
-            findViewById(R.id.thumbIcon), findViewById(R.id.sunIcon),
-            findViewById(R.id.moonIcon)
+            settingsButton, settingsIcon, themeSwitch, themeThumb,
+            findViewById(R.id.thumbIcon), findViewById(R.id.sunIcon), findViewById(R.id.moonIcon)
         ) { updateSystemBars(it) }
-        settings = SettingsNavigator(this, settingsButton)
+        settings = SettingsNavigator(this, settingsIcon)
         card = StudentCardBinder { findViewById(it) }
-        student = Student("Your Name", "Your Registration No.", "Your University",
-            "Computer Science", "ADP Computer Science", "1st Semester", "2026 - 2028")
+        student = Student("Haseeb Gondal", "007", "UCP", "Computer Science",
+            "ADP Computer Science", "3rd Semester", "2025-27")
 
         theme.applyTheme(ThemeState.isDark)
         updateSystemBars(ThemeState.isDark)
-        findViewById<FrameLayout>(R.id.themeSwitch).setOnClickListener {
-            if (!theme.isAnimating) {
-                val previous = ThemeState.isDark
-                ThemeState.isDark = !previous
-                theme.toggle(previous)
+        themeSwitch.setOnClickListener { toggleTheme() }
+
+        val swipeListener = { view: android.view.View, event: MotionEvent ->
+            when (event.actionMasked) {
+                MotionEvent.ACTION_DOWN -> {
+                    swipeStartX = event.rawX
+                    swipeStartThumbX = themeThumb.translationX
+                    swipeMoved = false
+                    true
+                }
+                MotionEvent.ACTION_MOVE -> {
+                    val distance = event.rawX - swipeStartX
+                    if (abs(distance) > dp(8)) swipeMoved = true
+                    if (swipeMoved) themeThumb.translationX =
+                        (swipeStartThumbX + distance).coerceIn(0f, dp(48))
+                    true
+                }
+                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                    if (swipeMoved) {
+                        val shouldBeDark = themeThumb.translationX >= dp(24)
+                        if (shouldBeDark != ThemeState.isDark) toggleTheme()
+                        else theme.snapThumb(ThemeState.isDark)
+                        view.performClick()
+                    }
+                    true
+                }
+                else -> false
             }
         }
+        themeSwitch.setOnTouchListener(swipeListener)
+        themeThumb.setOnTouchListener(swipeListener)
         settingsButton.setOnClickListener { settings.open(student) }
         card.show(student)
     }
+
+    private fun toggleTheme() {
+        if (theme.isAnimating) return
+        val previous = ThemeState.isDark
+        ThemeState.isDark = !previous
+        theme.toggle(previous)
+    }
+
+    private fun dp(value: Int): Float = value * resources.displayMetrics.density
 
     override fun onResume() {
         super.onResume()

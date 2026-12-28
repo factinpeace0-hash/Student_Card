@@ -18,21 +18,21 @@
                     android:text="@string/my_student_card" android:textColor="@color/navy"
                     android:textSize="25sp" android:textStyle="bold" />
             </LinearLayout>
-            <ImageButton android:id="@+id/menuButton" android:layout_width="48dp"
-                android:layout_height="48dp" android:background="@drawable/button_outline"
-                android:contentDescription="@string/settings" android:padding="12dp"
-                android:scaleType="centerInside" android:src="@drawable/ic_settings"
-                android:tint="@color/navy" />
+            <include layout="@layout/view_theme_switch" />
+            <FrameLayout android:id="@+id/menuButton" android:layout_width="44dp"
+                android:layout_height="44dp" android:layout_marginStart="8dp"
+                android:background="@drawable/button_outline" android:clickable="true"
+                android:contentDescription="@string/settings" android:focusable="true">
+                <ImageView android:id="@+id/settingsIcon" android:layout_width="22dp"
+                    android:layout_height="22dp" android:layout_gravity="center"
+                    android:contentDescription="@null" android:src="@drawable/ic_settings"
+                    android:tint="@color/navy" />
+            </FrameLayout>
         </LinearLayout>
-        <include layout="@layout/view_theme_switch" />
         <TextView android:id="@+id/digitalIdentityLabel" android:layout_width="wrap_content"
             android:layout_height="wrap_content" android:layout_marginTop="24dp"
             android:text="@string/digital_identity" android:textColor="@color/text_muted"
             android:textSize="11sp" android:textStyle="bold" android:letterSpacing="0.12" />
         <include layout="@layout/view_student_card" />
-        <TextView android:id="@+id/bottomHint" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:layout_marginTop="18dp"
-            android:gravity="center" android:text="@string/edit_card_hint"
-            android:textColor="@color/text_muted" android:textSize="13sp" />
     </LinearLayout>
 </ScrollView>

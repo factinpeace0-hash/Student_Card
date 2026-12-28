@@ -1,18 +1,21 @@
 package com.example.studentcard.navigation
+
 import android.app.Activity
 import android.content.Intent
 import android.view.animation.DecelerateInterpolator
-import android.widget.ImageButton
+import android.widget.ImageView
 import com.example.studentcard.EditStudentActivity
 import com.example.studentcard.R
 import com.example.studentcard.Student
 
-class SettingsNavigator(private val activity: Activity, private val gear: ImageButton) {
+class SettingsNavigator(private val activity: Activity, private val gearIcon: ImageView) {
     private var opening = false
+
     fun open(student: Student) {
         if (opening) return
-        opening = true; gear.isEnabled = false
-        gear.animate().rotationBy(75f).setDuration(260L)
+        opening = true
+        gearIcon.isEnabled = false
+        gearIcon.animate().rotationBy(75f).setDuration(220L)
             .setInterpolator(DecelerateInterpolator()).withEndAction {
                 val intent = Intent(activity, EditStudentActivity::class.java).apply {
                     putExtra("name", student.name)
@@ -27,10 +30,13 @@ class SettingsNavigator(private val activity: Activity, private val gear: ImageB
                 activity.overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left)
             }.start()
     }
+
     fun onReturn() {
         if (!opening) return
-        opening = false; gear.isEnabled = true
-        gear.animate().rotation(0f).setDuration(180L).start()
+        opening = false
+        gearIcon.isEnabled = true
+        gearIcon.animate().rotation(0f).setDuration(150L).start()
     }
+
     companion object { const val REQUEST_EDIT = 1 }
 }

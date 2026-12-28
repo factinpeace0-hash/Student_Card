@@ -9,25 +9,23 @@
     <string name="student_portal">STUDENT PORTAL</string>
     <string name="my_student_card">My Student Card</string>
     <string name="settings">Settings</string>
-    <string name="appearance">APPEARANCE</string>
     <string name="switch_to_dark_mode">Switch to dark mode</string>
     <string name="digital_identity">DIGITAL IDENTITY</string>
-    <string name="edit_card_hint">Tap settings to update your details.</string>
     <!-- STUDENT CARD -->
-    <string name="student_identification">STUDENT IDENTIFICATION</string>
-    <string name="sample_student_name">Your Name</string>
-    <string name="sample_registration">Your Registration No.</string>
+    <string name="student_identification">STUDENT IDENTIFICATION CARD</string>
+    <string name="sample_student_name">Haseeb Gondal</string>
+    <string name="sample_registration">007</string>
     <string name="university">UNIVERSITY</string>
-    <string name="sample_university">Your University</string>
+    <string name="sample_university">UCP</string>
     <string name="department">DEPARTMENT</string>
     <string name="computer_science">Computer Science</string>
     <string name="program">PROGRAM</string>
     <string name="sample_program">ADP Computer Science</string>
     <string name="semester">SEMESTER</string>
-    <string name="sample_semester">1st Semester</string>
+    <string name="sample_semester">3rd Semester</string>
     <string name="session">SESSION</string>
-    <string name="sample_session">2026 - 2028</string>
-    <string name="official_student_identification">OFFICIAL STUDENT IDENTIFICATION</string>
+    <string name="sample_session">2025-27</string>
+    <string name="official_student_identification">STUDENT IDENTIFICATION CARD</string>
     <!-- EDIT SCREEN -->
     <string name="student_details">STUDENT DETAILS</string>
     <string name="edit_your_card">Edit your card</string>
