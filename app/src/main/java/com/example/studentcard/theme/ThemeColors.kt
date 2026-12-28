@@ -1,4 +1,5 @@
 package com.example.studentcard.theme
+
 import android.graphics.Color
 
 object ThemeColors {
@@ -31,6 +32,15 @@ object ThemeColors {
     // SUN AND MOON SIDE ICONS
     val lightSideIcon = Color.rgb(127, 139, 154)
     val darkSideIcon = Color.rgb(181, 194, 210)
+
+    // STUDENT CARD FLIP COLORS
+    val cardPalette = intArrayOf(
+        Color.rgb(23, 43, 69),
+        Color.rgb(91, 39, 58),
+        Color.rgb(35, 75, 67),
+        Color.rgb(57, 49, 91),
+        Color.rgb(31, 82, 96)
+    )
 
     // DARK EDIT FORM INPUTS
     val darkInput = Color.rgb(29, 41, 57)
