@@ -25,6 +25,9 @@ object ResponsiveLayout {
         val density = activity.resources.displayMetrics.density
         fun dp(value: Int) = (value * density).toInt()
 
+        val scrollView = activity.findViewById<ScrollView>(scrollViewId)
+        scrollView.isFillViewport = true
+
         val screenWidthDp = activity.resources.configuration.screenWidthDp
         val sideMarginDp = if (screenWidthDp < 360) 16 else 22
         val contentWidthDp = (screenWidthDp - sideMarginDp * 2).coerceAtMost(720)
