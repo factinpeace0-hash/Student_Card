@@ -38,16 +38,15 @@ class MainActivity : android.app.Activity() {
 
         theme = ThemeSwitchAnimator(
             findViewById(R.id.mainRoot), findViewById(R.id.digitalIdentityLabel),
-            settingsButton, settingsIcon,
-            themeSwitch, themeThumb, findViewById(R.id.thumbIcon),
-            findViewById(R.id.sunIcon), findViewById(R.id.moonIcon)
+            portalButton, findViewById(R.id.portalLabel), portalArrow,
+            settingsButton, settingsIcon, themeSwitch, themeThumb,
+            findViewById(R.id.thumbIcon), findViewById(R.id.sunIcon), findViewById(R.id.moonIcon)
         ) { updateSystemBars(it) }
 
         portalButton.setOnClickListener {
             val expand = portalMenu.visibility != View.VISIBLE
             portalMenu.animate().cancel()
             portalArrow.animate().cancel()
-
             if (expand) {
                 portalMenu.visibility = View.VISIBLE
                 portalMenu.alpha = 0f
@@ -55,8 +54,7 @@ class MainActivity : android.app.Activity() {
                 portalMenu.animate().alpha(1f).translationY(0f).setDuration(180).start()
             } else {
                 portalMenu.animate().alpha(0f).translationY(-dp(6)).setDuration(140)
-                    .withEndAction { portalMenu.visibility = View.GONE }
-                    .start()
+                    .withEndAction { portalMenu.visibility = View.GONE }.start()
             }
             portalArrow.animate().rotation(if (expand) 180f else 0f).setDuration(180).start()
         }
@@ -82,20 +80,15 @@ class MainActivity : android.app.Activity() {
                 MotionEvent.ACTION_MOVE -> {
                     val distance = event.rawX - swipeStartX
                     if (abs(distance) > dp(8)) swipeMoved = true
-                    if (swipeMoved) {
-                        themeThumb.translationX =
-                            (swipeStartThumbX + distance).coerceIn(0f, dp(48))
-                    }
+                    if (swipeMoved) themeThumb.translationX =
+                        (swipeStartThumbX + distance).coerceIn(0f, dp(48))
                     true
                 }
                 MotionEvent.ACTION_UP -> {
                     if (swipeMoved) {
-                        val shouldBeDark = themeThumb.translationX >= dp(24)
-                        if (shouldBeDark != ThemeState.isDark) toggleTheme()
-                        else theme.snapThumb(ThemeState.isDark)
-                    } else {
-                        toggleTheme()
-                    }
+                        val dark = themeThumb.translationX >= dp(24)
+                        if (dark != ThemeState.isDark) toggleTheme() else theme.snapThumb(dark)
+                    } else toggleTheme()
                     true
                 }
                 MotionEvent.ACTION_CANCEL -> {
@@ -119,7 +112,7 @@ class MainActivity : android.app.Activity() {
         theme.toggle(previous)
     }
 
-    private fun dp(value: Int): Float = value * resources.displayMetrics.density
+    private fun dp(value: Int) = value * resources.displayMetrics.density
 
     override fun onResume() {
         super.onResume()
@@ -129,7 +122,6 @@ class MainActivity : android.app.Activity() {
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode != SettingsNavigator.REQUEST_EDIT || resultCode != RESULT_OK || data == null) return
-
         student = Student(
             data.getStringExtra("name") ?: student.name,
             data.getStringExtra("registrationNumber") ?: student.registrationNumber,
@@ -147,13 +139,10 @@ class MainActivity : android.app.Activity() {
         val page = if (dark) ThemeColors.darkPage else ThemeColors.lightPage
         window.statusBarColor = page
         window.navigationBarColor = page
-
         val lightFlags = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or
             if (Build.VERSION.SDK_INT >= 26) View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR else 0
         window.decorView.systemUiVisibility = if (dark) {
             window.decorView.systemUiVisibility and lightFlags.inv()
-        } else {
-            window.decorView.systemUiVisibility or lightFlags
-        }
+        } else window.decorView.systemUiVisibility or lightFlags
     }
 }
