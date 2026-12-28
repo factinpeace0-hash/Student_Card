@@ -8,6 +8,8 @@ import android.graphics.drawable.GradientDrawable
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewConfiguration
+import android.view.animation.LinearInterpolator
+import android.widget.ImageView
 import android.view.animation.AccelerateDecelerateInterpolator
 import android.widget.TextView
 import com.example.studentcard.R
@@ -28,6 +30,7 @@ class StudentCardBinder(
         bindStudentDetails(student)
 
         val card = findCard()
+        startAvatarAnimation(card.findViewById(R.id.studentAvatarIcon))
         card.background = cardBackground(colorIndex)
         card.cameraDistance = 12000 * card.resources.displayMetrics.density
 
@@ -61,6 +64,37 @@ class StudentCardBinder(
         }
     }
 
+    private fun startAvatarAnimation(avatar: ImageView) {
+        val floatAnimation = ObjectAnimator.ofFloat(avatar, View.TRANSLATION_Y, 0f, -dp(2).toFloat()).apply {
+            duration = 1400L
+            repeatCount = ObjectAnimator.INFINITE
+            repeatMode = ObjectAnimator.REVERSE
+            interpolator = AccelerateDecelerateInterpolator()
+        }
+        val pulseAnimation = ObjectAnimator.ofFloat(avatar, View.ALPHA, 0.86f, 1f).apply {
+            duration = 1400L
+            repeatCount = ObjectAnimator.INFINITE
+            repeatMode = ObjectAnimator.REVERSE
+            interpolator = LinearInterpolator()
+        }
+
+        avatar.addOnAttachStateChangeListener(object : View.OnAttachStateChangeListener {
+            override fun onViewAttachedToWindow(view: View) {
+                floatAnimation.start()
+                pulseAnimation.start()
+            }
+
+            override fun onViewDetachedFromWindow(view: View) {
+                floatAnimation.cancel()
+                pulseAnimation.cancel()
+            }
+        })
+        if (avatar.isAttachedToWindow) {
+            floatAnimation.start()
+            pulseAnimation.start()
+        }
+    }
+
     private fun bindStudentDetails(student: Student) {
         val initials = student.name.trim()
             .split(Regex("\\s+"))
@@ -68,7 +102,6 @@ class StudentCardBinder(
             .take(2)
             .joinToString("") { it.first().uppercase() }
 
-        findText(R.id.studentInitials).text = initials
         findText(R.id.studentName).text = student.name
         findText(R.id.registrationNumber).text = student.registrationNumber
         findText(R.id.university).text = student.university
