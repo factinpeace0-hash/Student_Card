@@ -12,6 +12,11 @@
     <!-- STUDENT CARD TEXT -->
     <color name="card_text">#FFFFFF</color>
     <color name="card_muted">#C7D0DB</color>
+    <color name="card_pill">#F7F4EC</color>
+    <color name="card_pill_text">#233143</color>
+    <color name="card_pill_muted">#667180</color>
+    <color name="card_label">#EBDCBC</color>
+    <color name="card_value">#FFFFFF</color>
     <!-- VALIDATION -->
     <color name="error_red">#C62828</color>
 </resources>
