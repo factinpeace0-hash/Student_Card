@@ -59,13 +59,18 @@ class MainActivity : android.app.Activity() {
                         (swipeStartThumbX + distance).coerceIn(0f, dp(48))
                     true
                 }
-                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                MotionEvent.ACTION_UP -> {
                     if (swipeMoved) {
                         val shouldBeDark = themeThumb.translationX >= dp(24)
                         if (shouldBeDark != ThemeState.isDark) toggleTheme()
                         else theme.snapThumb(ThemeState.isDark)
-                        view.performClick()
+                    } else {
+                        toggleTheme()
                     }
+                    true
+                }
+                MotionEvent.ACTION_CANCEL -> {
+                    theme.snapThumb(ThemeState.isDark)
                     true
                 }
                 else -> false
