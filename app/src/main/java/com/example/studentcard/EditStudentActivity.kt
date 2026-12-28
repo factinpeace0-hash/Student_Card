@@ -1,7 +1,11 @@
 package com.example.studentcard
 
 import android.app.Activity
+import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
+import android.view.View
+import android.view.ViewGroup
 import android.widget.Button
 import android.widget.EditText
 import android.widget.TextView
@@ -11,6 +15,7 @@ class EditStudentActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_edit_student)
+        applyEditorTheme()
 
         val name = findViewById<EditText>(R.id.nameInput)
         val registration = findViewById<EditText>(R.id.registrationInput)
@@ -50,9 +55,7 @@ class EditStudentActivity : Activity() {
                 }
             }
 
-            if (hasError) {
-                return@setOnClickListener
-            }
+            if (hasError) return@setOnClickListener
 
             val result = android.content.Intent()
             result.putExtra("name", name.text.toString().trim())
@@ -65,6 +68,7 @@ class EditStudentActivity : Activity() {
 
             setResult(RESULT_OK, result)
             finish()
+            overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_right)
         }
 
         name.addTextChangedListener(SimpleTextWatcher {
@@ -89,4 +93,55 @@ class EditStudentActivity : Activity() {
             findViewById<TextView>(R.id.sessionError).visibility = TextView.GONE
         })
     }
+
+    private fun applyEditorTheme() {
+        if (!ThemeState.isDark) return
+
+        val root = findViewById<View>(R.id.editRoot)
+        root.setBackgroundColor(Color.rgb(17, 24, 35))
+        styleEditorViews(root)
+    }
+
+    private fun styleEditorViews(view: View) {
+        when (view) {
+            is EditText -> {
+                view.setTextColor(Color.rgb(239, 243, 249))
+                view.setHintTextColor(Color.rgb(145, 159, 178))
+                view.background = GradientDrawable().apply {
+                    setColor(Color.rgb(29, 41, 57))
+                    setStroke(dp(1).toInt(), Color.rgb(58, 73, 94))
+                    cornerRadius = dp(9)
+                }
+            }
+            is TextView -> {
+                val resourceName = if (view.id == View.NO_ID) "" else {
+                    resources.getResourceEntryName(view.id)
+                }
+                when {
+                    resourceName.endsWith("Error") ->
+                        view.setTextColor(Color.rgb(198, 40, 40))
+                    view.id == R.id.saveButton ->
+                        view.setTextColor(Color.WHITE)
+                    view.textSize / resources.displayMetrics.scaledDensity <= 11.5f ->
+                        view.setTextColor(Color.rgb(163, 176, 194))
+                    else ->
+                        view.setTextColor(Color.rgb(239, 243, 249))
+                }
+            }
+        }
+
+        if (view is ViewGroup) {
+            for (index in 0 until view.childCount) {
+                styleEditorViews(view.getChildAt(index))
+            }
+        }
+    }
+
+    override fun onBackPressed() {
+        super.onBackPressed()
+        overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_right)
+    }
+
+    private fun dp(value: Int): Float =
+        value * resources.displayMetrics.density
 }

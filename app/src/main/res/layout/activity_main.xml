@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/mainRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/page_background"
@@ -24,6 +25,7 @@
                 android:orientation="vertical">
 
                 <TextView
+                    android:id="@+id/portalLabel"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="STUDENT PORTAL"
@@ -33,6 +35,7 @@
                     android:letterSpacing="0.12" />
 
                 <TextView
+                    android:id="@+id/pageTitle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
@@ -42,19 +45,87 @@
                     android:textStyle="bold" />
             </LinearLayout>
 
-            <Button
+            <ImageButton
                 android:id="@+id/menuButton"
                 android:layout_width="48dp"
                 android:layout_height="48dp"
                 android:background="@drawable/button_outline"
-                android:minWidth="0dp"
-                android:minHeight="0dp"
-                android:text="⋮"
-                android:textColor="@color/navy"
-                android:textSize="26sp" />
+                android:contentDescription="Settings"
+                android:padding="12dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_settings"
+                android:tint="@color/navy" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="APPEARANCE"
+                android:textColor="@color/text_muted"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.12" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <FrameLayout
+                android:id="@+id/themeSwitch"
+                android:layout_width="116dp"
+                android:layout_height="52dp"
+                android:background="@drawable/theme_switch_track"
+                android:clickable="true"
+                android:contentDescription="Switch to dark mode"
+                android:focusable="true">
+
+                <ImageView
+                    android:id="@+id/sunIcon"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="start|center_vertical"
+                    android:layout_marginStart="16dp"
+                    android:src="@drawable/ic_sun"
+                    android:tint="@color/text_muted" />
+
+                <ImageView
+                    android:id="@+id/moonIcon"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="end|center_vertical"
+                    android:layout_marginEnd="16dp"
+                    android:src="@drawable/ic_moon"
+                    android:tint="@color/text_muted" />
+
+                <FrameLayout
+                    android:id="@+id/themeThumb"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:layout_gravity="start|center_vertical"
+                    android:layout_marginStart="4dp"
+                    android:background="@drawable/theme_switch_thumb">
+
+                    <ImageView
+                        android:id="@+id/thumbIcon"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/ic_sun"
+                        android:tint="@color/navy" />
+                </FrameLayout>
+            </FrameLayout>
         </LinearLayout>
 
         <TextView
+            android:id="@+id/digitalIdentityLabel"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
@@ -243,11 +314,12 @@
         </LinearLayout>
 
         <TextView
+            android:id="@+id/bottomHint"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="18dp"
             android:gravity="center"
-            android:text="Tap the three-dot menu to update your details."
+            android:text="Tap settings to update your details."
             android:textColor="@color/text_muted"
             android:textSize="13sp" />
     </LinearLayout>
