@@ -1,5 +1,6 @@
 package com.example.studentcard.theme
 
+import android.animation.Animator
 import android.animation.AnimatorListenerAdapter
 import android.animation.AnimatorSet
 import android.animation.ArgbEvaluator
@@ -18,6 +19,9 @@ import com.example.studentcard.R
 class ThemeSwitchAnimator(
     private val root: View,
     private val identity: TextView,
+    private val portal: FrameLayout,
+    private val portalLabel: TextView,
+    private val portalArrow: ImageView,
     private val settingsButton: View,
     private val settingsIcon: ImageView,
     private val track: FrameLayout,
@@ -32,14 +36,10 @@ class ThemeSwitchAnimator(
 
     fun applyTheme(dark: Boolean) {
         applyColors(if (dark) 1f else 0f)
-        settingsIcon.imageTintList = ColorStateList.valueOf(
-            if (dark) ThemeColors.darkPrimary else ThemeColors.lightPrimary
-        )
-        val muted = if (dark) ThemeColors.darkMuted else ThemeColors.lightMuted
-        sun.imageTintList = ColorStateList.valueOf(muted)
-        moon.imageTintList = ColorStateList.valueOf(muted)
+        val primary = if (dark) ThemeColors.darkPrimary else ThemeColors.lightPrimary
+        settingsIcon.imageTintList = ColorStateList.valueOf(primary)
         icon.setImageResource(if (dark) R.drawable.ic_moon else R.drawable.ic_sun)
-        icon.imageTintList = settingsIcon.imageTintList
+        icon.imageTintList = ColorStateList.valueOf(primary)
         thumb.translationX = if (dark) dp(48) else 0f
         track.contentDescription = if (dark) "Switch to light mode" else "Switch to dark mode"
     }
@@ -65,7 +65,6 @@ class ThemeSwitchAnimator(
                 }
             }
         }
-
         val slide = ObjectAnimator.ofFloat(
             thumb, View.TRANSLATION_X, thumb.translationX, if (dark) dp(48) else 0f
         )
@@ -91,7 +90,7 @@ class ThemeSwitchAnimator(
             duration = 260L
             interpolator = AccelerateDecelerateInterpolator()
             addListener(object : AnimatorListenerAdapter() {
-                override fun onAnimationEnd(animation: android.animation.Animator) {
+                override fun onAnimationEnd(animation: Animator) {
                     applyTheme(dark)
                     thumb.scaleX = 1f
                     thumb.scaleY = 1f
@@ -104,43 +103,37 @@ class ThemeSwitchAnimator(
     }
 
     private fun applyColors(progress: Float) {
-        fun mix(light: Int, dark: Int) = blend(light, dark, progress)
+        fun mix(light: Int, dark: Int) = ArgbEvaluator().evaluate(progress, light, dark) as Int
 
         root.setBackgroundColor(mix(ThemeColors.lightPage, ThemeColors.darkPage))
         identity.setTextColor(mix(ThemeColors.lightMuted, ThemeColors.darkMuted))
 
+        val border = mix(ThemeColors.lightBorder, ThemeColors.darkBorder)
+        val primary = ColorStateList.valueOf(mix(ThemeColors.lightPrimary, ThemeColors.darkPrimary))
+        val trackColor = mix(ThemeColors.lightTrack, ThemeColors.darkTrack)
+
+        portal.background = shape(trackColor, border, dp(24))
+        portalLabel.setTextColor(primary)
+        portalArrow.imageTintList = primary
         settingsButton.background = shape(
-            mix(ThemeColors.lightSurface, ThemeColors.darkSurface),
-            mix(ThemeColors.lightBorder, ThemeColors.darkBorder), dp(24)
+            mix(ThemeColors.lightSurface, ThemeColors.darkSurface), border, dp(24)
         )
-        settingsIcon.imageTintList = ColorStateList.valueOf(
-            mix(ThemeColors.lightPrimary, ThemeColors.darkPrimary)
-        )
-        track.background = shape(
-            mix(ThemeColors.lightTrack, ThemeColors.darkTrack),
-            mix(ThemeColors.lightBorder, ThemeColors.darkBorder), dp(24)
-        )
+        settingsIcon.imageTintList = primary
+        track.background = shape(trackColor, border, dp(24))
         thumb.background = shape(
-            mix(ThemeColors.lightThumb, ThemeColors.darkThumb),
-            mix(ThemeColors.lightBorder, ThemeColors.darkBorder), dp(20)
+            mix(ThemeColors.lightThumb, ThemeColors.darkThumb), border, dp(20)
         )
 
-        val sideTint = ColorStateList.valueOf(
-            mix(ThemeColors.lightSideIcon, ThemeColors.darkSideIcon)
-        )
+        val sideTint = ColorStateList.valueOf(mix(ThemeColors.lightSideIcon, ThemeColors.darkSideIcon))
         sun.imageTintList = sideTint
         moon.imageTintList = sideTint
     }
 
-    private fun blend(light: Int, dark: Int, progress: Float): Int =
-        ArgbEvaluator().evaluate(progress, light, dark) as Int
-
     private fun shape(fill: Int, border: Int, radius: Float) = GradientDrawable().apply {
-        shape = GradientDrawable.RECTANGLE
         setColor(fill)
         setStroke(dp(1).toInt(), border)
         cornerRadius = radius
     }
 
-    private fun dp(value: Int): Float = value * root.resources.displayMetrics.density
+    private fun dp(value: Int) = value * root.resources.displayMetrics.density
 }
