@@ -12,6 +12,7 @@ class EditStudentActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_edit_student)
+        ResponsiveLayout.apply(this, R.id.editRoot, R.id.editContent)
         EditorTheme(this).apply()
 
         val name = findViewById<EditText>(R.id.nameInput)
