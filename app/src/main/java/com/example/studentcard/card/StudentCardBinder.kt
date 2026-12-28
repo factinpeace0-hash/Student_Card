@@ -32,8 +32,8 @@ class StudentCardBinder(
         findText(R.id.session).text = student.session
 
         val card = findCard()
-        card.background = cardBackground(ThemeColors.cardPalette[colorIndex])
-        card.cameraDistance = 9000 * card.resources.displayMetrics.density
+        card.background = cardBackground(colorIndex)
+        card.cameraDistance = 10000 * card.resources.displayMetrics.density
         card.setOnTouchListener { _, event ->
             if (event.actionMasked == MotionEvent.ACTION_DOWN) touchX = event.x
             false
@@ -45,31 +45,36 @@ class StudentCardBinder(
 
     private fun flip(card: View, direction: Float) {
         isFlipping = true
-        ObjectAnimator.ofFloat(card, View.ROTATION_Y, 0f, direction * 82f).apply {
-            duration = 170
-            addListener(object : AnimatorListenerAdapter() {
-                override fun onAnimationEnd(animation: Animator) {
-                    colorIndex = (colorIndex + 1) % ThemeColors.cardPalette.size
-                    card.background = cardBackground(ThemeColors.cardPalette[colorIndex])
-                    ObjectAnimator.ofFloat(card, View.ROTATION_Y, direction * 82f, 0f).apply {
-                        duration = 170
-                        addListener(object : AnimatorListenerAdapter() {
-                            override fun onAnimationEnd(animation: Animator) {
-                                isFlipping = false
-                            }
-                        })
-                        start()
-                    }
+        var colorChanged = false
+        ObjectAnimator.ofFloat(card, View.ROTATION_Y, 0f, direction * 180f).apply {
+            duration = 440
+            addUpdateListener {
+                if (!colorChanged && kotlin.math.abs(card.rotationY) >= 90f) {
+                    colorChanged = true
+                    colorIndex = (colorIndex + 1) % ThemeColors.cardGradients.size
+                    card.background = cardBackground(colorIndex)
+                    card.scaleX = -1f
                 }
+            }
+            addListener(object : AnimatorListenerAdapter() {
+                override fun onAnimationEnd(animation: Animator) = reset(card)
+                override fun onAnimationCancel(animation: Animator) = reset(card)
             })
             start()
         }
     }
 
-    private fun cardBackground(color: Int) = GradientDrawable().apply {
+    private fun reset(card: View) {
+        card.rotationY = 0f
+        card.scaleX = 1f
+        isFlipping = false
+    }
+
+    private fun cardBackground(index: Int) = GradientDrawable(
+        GradientDrawable.Orientation.TL_BR, ThemeColors.cardGradients[index]
+    ).apply {
         shape = GradientDrawable.RECTANGLE
-        setColor(color)
-        setStroke(dp(1), Color.argb(45, 255, 255, 255))
+        setStroke(dp(1), Color.argb(55, 255, 255, 255))
         cornerRadius = dp(22).toFloat()
     }
 
