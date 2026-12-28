@@ -1,5 +1,46 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- APP -->
     <string name="app_name">Student Card</string>
+    <string name="student_updated">Student card updated</string>
+    <!-- VALIDATION -->
     <string name="form_error">&#x24D8;  This field can\'t be empty.</string>
+    <!-- HOME SCREEN -->
+    <string name="student_portal">STUDENT PORTAL</string>
+    <string name="my_student_card">My Student Card</string>
+    <string name="settings">Settings</string>
+    <string name="appearance">APPEARANCE</string>
+    <string name="switch_to_dark_mode">Switch to dark mode</string>
+    <string name="digital_identity">DIGITAL IDENTITY</string>
+    <string name="edit_card_hint">Tap settings to update your details.</string>
+    <!-- STUDENT CARD -->
+    <string name="student_identification">STUDENT IDENTIFICATION</string>
+    <string name="sample_student_name">Your Name</string>
+    <string name="sample_registration">Your Registration No.</string>
+    <string name="university">UNIVERSITY</string>
+    <string name="sample_university">Your University</string>
+    <string name="department">DEPARTMENT</string>
+    <string name="computer_science">Computer Science</string>
+    <string name="program">PROGRAM</string>
+    <string name="sample_program">ADP Computer Science</string>
+    <string name="semester">SEMESTER</string>
+    <string name="sample_semester">1st Semester</string>
+    <string name="session">SESSION</string>
+    <string name="sample_session">2026 - 2028</string>
+    <string name="official_student_identification">OFFICIAL STUDENT IDENTIFICATION</string>
+    <!-- EDIT SCREEN -->
+    <string name="student_details">STUDENT DETAILS</string>
+    <string name="edit_your_card">Edit your card</string>
+    <string name="edit_card_description">Update the information shown on your student card.</string>
+    <string name="full_name">Full name</string>
+    <string name="enter_full_name">Enter your full name</string>
+    <string name="registration_number">Registration number</string>
+    <string name="enter_registration_number">Enter your registration number</string>
+    <string name="university_college">University / College</string>
+    <string name="enter_university">Enter university or college name</string>
+    <string name="enter_department">Enter your department</string>
+    <string name="enter_program">Enter your program</string>
+    <string name="enter_semester">For example, 1st Semester</string>
+    <string name="enter_session">For example, 2026 - 2028</string>
+    <string name="save_changes">Save changes</string>
 </resources>

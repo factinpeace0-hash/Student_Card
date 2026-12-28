@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:layout_marginTop="12dp" android:background="@drawable/student_card_background"
+    android:orientation="vertical" android:padding="22dp">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="@string/student_identification" android:textColor="@color/gold"
+        android:textSize="11sp" android:textStyle="bold" android:letterSpacing="0.10" />
+    <TextView android:id="@+id/studentInitials" android:layout_width="68dp" android:layout_height="68dp"
+        android:layout_gravity="center_horizontal" android:layout_marginTop="24dp"
+        android:background="@drawable/avatar_background" android:gravity="center"
+        android:text="YN" android:textColor="@color/navy" android:textSize="22sp" android:textStyle="bold" />
+    <TextView android:id="@+id/studentName" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layout_marginTop="14dp" android:gravity="center"
+        android:text="@string/sample_student_name" android:textColor="@color/card_text"
+        android:textSize="22sp" android:textStyle="bold" />
+    <TextView android:id="@+id/registrationNumber" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layout_marginTop="5dp" android:gravity="center"
+        android:text="@string/sample_registration" android:textColor="@color/card_muted" android:textSize="13sp" />
+    <View android:layout_width="match_parent" android:layout_height="1dp"
+        android:layout_marginTop="24dp" android:background="#40566A80" />
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginTop="20dp" android:text="@string/university" android:textColor="@color/gold"
+        android:textSize="10sp" android:textStyle="bold" />
+    <TextView android:id="@+id/university" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layout_marginTop="4dp"
+        android:text="@string/sample_university" android:textColor="@color/card_text"
+        android:textSize="15sp" android:textStyle="bold" />
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginTop="18dp" android:text="@string/department" android:textColor="@color/gold"
+        android:textSize="10sp" android:textStyle="bold" />
+    <TextView android:id="@+id/department" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layout_marginTop="4dp"
+        android:text="@string/computer_science" android:textColor="@color/card_text" android:textSize="15sp" />
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginTop="18dp" android:text="@string/program" android:textColor="@color/gold"
+        android:textSize="10sp" android:textStyle="bold" />
+    <TextView android:id="@+id/program" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layout_marginTop="4dp"
+        android:text="@string/sample_program" android:textColor="@color/card_text" android:textSize="15sp" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="18dp" android:orientation="horizontal">
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="vertical">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/semester" android:textColor="@color/gold" android:textSize="10sp" android:textStyle="bold" />
+            <TextView android:id="@+id/semester" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:layout_marginTop="4dp"
+                android:text="@string/sample_semester" android:textColor="@color/card_text" android:textSize="14sp" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="vertical">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/session" android:textColor="@color/gold" android:textSize="10sp" android:textStyle="bold" />
+            <TextView android:id="@+id/session" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:layout_marginTop="4dp"
+                android:text="@string/sample_session" android:textColor="@color/card_text" android:textSize="14sp" />
+        </LinearLayout>
+    </LinearLayout>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="28dp" android:gravity="center"
+        android:text="@string/official_student_identification" android:textColor="@color/card_muted"
+        android:textSize="9sp" android:letterSpacing="0.10" />
+</LinearLayout>

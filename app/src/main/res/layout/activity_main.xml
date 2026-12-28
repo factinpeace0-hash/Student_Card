@@ -1,326 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/mainRoot"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@color/page_background"
+    android:id="@+id/mainRoot" android:layout_width="match_parent"
+    android:layout_height="match_parent" android:background="@color/page_background"
     android:fillViewport="true">
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="22dp">
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:id="@+id/portalLabel"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="STUDENT PORTAL"
-                    android:textColor="@color/text_muted"
-                    android:textSize="11sp"
-                    android:textStyle="bold"
-                    android:letterSpacing="0.12" />
-
-                <TextView
-                    android:id="@+id/pageTitle"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:text="My Student Card"
-                    android:textColor="@color/navy"
-                    android:textSize="25sp"
-                    android:textStyle="bold" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="22dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="center_vertical" android:orientation="horizontal">
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:orientation="vertical">
+                <TextView android:id="@+id/portalLabel" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text="@string/student_portal"
+                    android:textColor="@color/text_muted" android:textSize="11sp"
+                    android:textStyle="bold" android:letterSpacing="0.12" />
+                <TextView android:id="@+id/pageTitle" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:layout_marginTop="4dp"
+                    android:text="@string/my_student_card" android:textColor="@color/navy"
+                    android:textSize="25sp" android:textStyle="bold" />
             </LinearLayout>
-
-            <ImageButton
-                android:id="@+id/menuButton"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:background="@drawable/button_outline"
-                android:contentDescription="Settings"
-                android:padding="12dp"
-                android:scaleType="centerInside"
-                android:src="@drawable/ic_settings"
+            <ImageButton android:id="@+id/menuButton" android:layout_width="48dp"
+                android:layout_height="48dp" android:background="@drawable/button_outline"
+                android:contentDescription="@string/settings" android:padding="12dp"
+                android:scaleType="centerInside" android:src="@drawable/ic_settings"
                 android:tint="@color/navy" />
         </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="18dp"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="APPEARANCE"
-                android:textColor="@color/text_muted"
-                android:textSize="10sp"
-                android:textStyle="bold"
-                android:letterSpacing="0.12" />
-
-            <View
-                android:layout_width="0dp"
-                android:layout_height="1dp"
-                android:layout_weight="1" />
-
-            <FrameLayout
-                android:id="@+id/themeSwitch"
-                android:layout_width="116dp"
-                android:layout_height="52dp"
-                android:background="@drawable/theme_switch_track"
-                android:clickable="true"
-                android:contentDescription="Switch to dark mode"
-                android:focusable="true">
-
-                <ImageView
-                    android:id="@+id/sunIcon"
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
-                    android:layout_gravity="start|center_vertical"
-                    android:layout_marginStart="16dp"
-                    android:src="@drawable/ic_sun"
-                    android:tint="@color/text_muted" />
-
-                <ImageView
-                    android:id="@+id/moonIcon"
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
-                    android:layout_gravity="end|center_vertical"
-                    android:layout_marginEnd="16dp"
-                    android:src="@drawable/ic_moon"
-                    android:tint="@color/text_muted" />
-
-                <FrameLayout
-                    android:id="@+id/themeThumb"
-                    android:layout_width="44dp"
-                    android:layout_height="44dp"
-                    android:layout_gravity="start|center_vertical"
-                    android:layout_marginStart="4dp"
-                    android:background="@drawable/theme_switch_thumb">
-
-                    <ImageView
-                        android:id="@+id/thumbIcon"
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
-                        android:layout_gravity="center"
-                        android:src="@drawable/ic_sun"
-                        android:tint="@color/navy" />
-                </FrameLayout>
-            </FrameLayout>
-        </LinearLayout>
-
-        <TextView
-            android:id="@+id/digitalIdentityLabel"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:text="DIGITAL IDENTITY"
-            android:textColor="@color/text_muted"
-            android:textSize="11sp"
-            android:textStyle="bold"
-            android:letterSpacing="0.12" />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:background="@drawable/student_card_background"
-            android:orientation="vertical"
-            android:padding="22dp">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="STUDENT IDENTIFICATION"
-                android:textColor="@color/gold"
-                android:textSize="11sp"
-                android:textStyle="bold"
-                android:letterSpacing="0.10" />
-
-            <TextView
-                android:id="@+id/studentInitials"
-                android:layout_width="68dp"
-                android:layout_height="68dp"
-                android:layout_gravity="center_horizontal"
-                android:layout_marginTop="24dp"
-                android:background="@drawable/avatar_background"
-                android:gravity="center"
-                android:text="YN"
-                android:textColor="@color/navy"
-                android:textSize="22sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/studentName"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                android:gravity="center"
-                android:text="Your Name"
-                android:textColor="@color/card_text"
-                android:textSize="22sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/registrationNumber"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="5dp"
-                android:gravity="center"
-                android:text="Your Registration No."
-                android:textColor="@color/card_muted"
-                android:textSize="13sp" />
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:layout_marginTop="24dp"
-                android:background="#40566A80" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:text="UNIVERSITY"
-                android:textColor="@color/gold"
-                android:textSize="10sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/university"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:text="Your University"
-                android:textColor="@color/card_text"
-                android:textSize="15sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
-                android:text="DEPARTMENT"
-                android:textColor="@color/gold"
-                android:textSize="10sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/department"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:text="Computer Science"
-                android:textColor="@color/card_text"
-                android:textSize="15sp" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
-                android:text="PROGRAM"
-                android:textColor="@color/gold"
-                android:textSize="10sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/program"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:text="ADP Computer Science"
-                android:textColor="@color/card_text"
-                android:textSize="15sp" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
-                android:orientation="horizontal">
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="SEMESTER"
-                        android:textColor="@color/gold"
-                        android:textSize="10sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/semester"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:text="1st Semester"
-                        android:textColor="@color/card_text"
-                        android:textSize="14sp" />
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="SESSION"
-                        android:textColor="@color/gold"
-                        android:textSize="10sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/session"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:text="2026 - 2028"
-                        android:textColor="@color/card_text"
-                        android:textSize="14sp" />
-                </LinearLayout>
-            </LinearLayout>
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="28dp"
-                android:gravity="center"
-                android:text="OFFICIAL STUDENT IDENTIFICATION"
-                android:textColor="@color/card_muted"
-                android:textSize="9sp"
-                android:letterSpacing="0.10" />
-        </LinearLayout>
-
-        <TextView
-            android:id="@+id/bottomHint"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="18dp"
-            android:gravity="center"
-            android:text="Tap settings to update your details."
-            android:textColor="@color/text_muted"
-            android:textSize="13sp" />
+        <include layout="@layout/view_theme_switch" />
+        <TextView android:id="@+id/digitalIdentityLabel" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:layout_marginTop="24dp"
+            android:text="@string/digital_identity" android:textColor="@color/text_muted"
+            android:textSize="11sp" android:textStyle="bold" android:letterSpacing="0.12" />
+        <include layout="@layout/view_student_card" />
+        <TextView android:id="@+id/bottomHint" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="18dp"
+            android:gravity="center" android:text="@string/edit_card_hint"
+            android:textColor="@color/text_muted" android:textSize="13sp" />
     </LinearLayout>
 </ScrollView>

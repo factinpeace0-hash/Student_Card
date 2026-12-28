@@ -1,13 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- BRAND COLORS -->
     <color name="navy">#172B45</color>
     <color name="navy_dark">#102033</color>
     <color name="gold">#D6B978</color>
+    <!-- LIGHT PAGE AND INPUT COLORS -->
     <color name="page_background">#F4F2ED</color>
-    <color name="card_text">#FFFFFF</color>
-    <color name="card_muted">#C7D0DB</color>
     <color name="text_muted">#687586</color>
     <color name="input_background">#FFFFFF</color>
     <color name="input_border">#D9DEE5</color>
+    <!-- STUDENT CARD TEXT -->
+    <color name="card_text">#FFFFFF</color>
+    <color name="card_muted">#C7D0DB</color>
+    <!-- VALIDATION -->
     <color name="error_red">#C62828</color>
 </resources>
