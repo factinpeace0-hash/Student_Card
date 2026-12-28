@@ -7,21 +7,22 @@
         android:orientation="vertical" android:padding="22dp">
 
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:gravity="center_vertical" android:orientation="vertical">
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:gravity="center_vertical" android:orientation="horizontal">
                 <FrameLayout android:id="@+id/portalButton" android:layout_width="0dp"
-                    android:layout_height="88dp" android:layout_weight="1"
-                    android:layout_marginEnd="8dp" android:background="@drawable/portal_pill"
-                    android:clickable="true" android:focusable="true" android:paddingStart="16dp"
-                    android:paddingEnd="14dp">
+                    android:layout_height="44dp" android:layout_weight="1"
+                    android:layout_marginEnd="8dp" android:background="@drawable/theme_switch_track"
+                    android:clickable="true" android:focusable="true" android:paddingStart="14dp"
+                    android:paddingEnd="12dp">
                     <TextView android:id="@+id/portalLabel" android:layout_width="wrap_content"
                         android:layout_height="match_parent" android:gravity="center_vertical"
-                        android:text="@string/student_portal" android:textColor="#F7F4EC"
+                        android:text="@string/student_portal" android:textColor="@color/navy"
                         android:textSize="14sp" android:textStyle="bold" />
-                    <ImageView android:id="@+id/portalArrow" android:layout_width="18dp"
-                        android:layout_height="18dp" android:layout_gravity="end|center_vertical"
-                        android:src="@drawable/ic_chevron_down" android:tint="#F7F4EC" />
+                    <ImageView android:id="@+id/portalArrow" android:layout_width="16dp"
+                        android:layout_height="16dp" android:layout_gravity="end|center_vertical"
+                        android:contentDescription="@null" android:src="@drawable/ic_chevron_down"
+                        android:tint="@color/navy" />
                 </FrameLayout>
                 <include layout="@layout/view_theme_switch" />
                 <FrameLayout android:id="@+id/menuButton" android:layout_width="44dp"
