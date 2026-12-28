@@ -37,6 +37,9 @@ class ThemeSwitchAnimator(
         settingsIcon.imageTintList = ColorStateList.valueOf(
             if (dark) ThemeColors.darkPrimary else ThemeColors.lightPrimary
         )
+        val muted = if (dark) ThemeColors.darkMuted else ThemeColors.lightMuted
+        sun.imageTintList = ColorStateList.valueOf(muted)
+        moon.imageTintList = ColorStateList.valueOf(muted)
         icon.setImageResource(if (dark) R.drawable.ic_moon else R.drawable.ic_sun)
         icon.imageTintList = settingsIcon.imageTintList
         thumb.translationX = if (dark) dp(48) else 0f
