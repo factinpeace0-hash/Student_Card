@@ -96,12 +96,6 @@ class StudentCardBinder(
     }
 
     private fun bindStudentDetails(student: Student) {
-        val initials = student.name.trim()
-            .split(Regex("\\s+"))
-            .filter(String::isNotEmpty)
-            .take(2)
-            .joinToString("") { it.first().uppercase() }
-
         findText(R.id.studentName).text = student.name
         findText(R.id.registrationNumber).text = student.registrationNumber
         findText(R.id.university).text = student.university
