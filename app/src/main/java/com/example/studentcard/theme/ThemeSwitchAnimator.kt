@@ -1,5 +1,7 @@
 package com.example.studentcard.theme
 
+import com.example.studentcard.R
+
 import android.animation.*
 import android.content.res.ColorStateList
 import android.graphics.drawable.GradientDrawable
