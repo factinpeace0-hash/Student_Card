@@ -12,13 +12,11 @@ import android.view.View
 import android.view.animation.AccelerateDecelerateInterpolator
 import android.widget.FrameLayout
 import android.widget.ImageView
-import android.widget.TextView
 import com.example.studentcard.R
 
 class ThemeSwitchAnimator(
     private val root: View,
-    private val portal: TextView,
-    private val identity: TextView,
+    private val identity: View,
     private val settingsButton: View,
     private val settingsIcon: ImageView,
     private val track: FrameLayout,
@@ -53,7 +51,7 @@ class ThemeSwitchAnimator(
         if (isAnimating) return
         val dark = !wasDark
         isAnimating = true
-        var barsUpdated = false
+        var barsUpdated = wasDark
 
         val colors = ValueAnimator.ofFloat(if (dark) 0f else 1f, if (dark) 1f else 0f).apply {
             addUpdateListener {
@@ -108,7 +106,6 @@ class ThemeSwitchAnimator(
         fun mix(light: Int, dark: Int) = blend(light, dark, progress)
 
         root.setBackgroundColor(mix(ThemeColors.lightPage, ThemeColors.darkPage))
-        portal.setTextColor(mix(ThemeColors.lightMuted, ThemeColors.darkMuted))
         identity.setTextColor(mix(ThemeColors.lightMuted, ThemeColors.darkMuted))
 
         settingsButton.background = shape(
