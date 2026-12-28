@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Student Card</string>
+    <string name="form_error">&#x24D8;  This field can\'t be empty.</string>
 </resources>
