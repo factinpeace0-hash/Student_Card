@@ -13,10 +13,14 @@
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
         android:layout_marginTop="16dp" android:background="@drawable/student_profile_pill"
         android:gravity="center_vertical" android:orientation="horizontal" android:padding="12dp">
-        <TextView android:id="@+id/studentInitials" android:layout_width="64dp"
-            android:layout_height="64dp" android:background="@drawable/avatar_background"
-            android:gravity="center" android:text="HG" android:textColor="@color/navy"
-            android:textSize="22sp" android:textStyle="bold" />
+        <FrameLayout android:layout_width="64dp" android:layout_height="64dp"
+            android:background="@drawable/avatar_background">
+            <ImageView android:id="@+id/studentAvatarIcon"
+                android:layout_width="38dp" android:layout_height="38dp"
+                android:layout_gravity="center"
+                android:contentDescription="@string/default_student_avatar"
+                android:src="@drawable/ic_default_avatar" />
+        </FrameLayout>
         <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
             android:layout_marginStart="14dp" android:layout_weight="1"
             android:gravity="center_vertical" android:orientation="vertical">
