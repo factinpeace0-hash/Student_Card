@@ -37,8 +37,8 @@ class MainActivity : android.app.Activity() {
         val portalArrow = findViewById<ImageView>(R.id.portalArrow)
 
         theme = ThemeSwitchAnimator(
-            findViewById(R.id.mainRoot), findViewById(R.id.portalLabel),
-            findViewById(R.id.digitalIdentityLabel), settingsButton, settingsIcon,
+            findViewById(R.id.mainRoot), findViewById(R.id.digitalIdentityLabel),
+            settingsButton, settingsIcon,
             themeSwitch, themeThumb, findViewById(R.id.thumbIcon),
             findViewById(R.id.sunIcon), findViewById(R.id.moonIcon)
         ) { updateSystemBars(it) }
