@@ -12,11 +12,12 @@ import android.view.View
 import android.view.animation.AccelerateDecelerateInterpolator
 import android.widget.FrameLayout
 import android.widget.ImageView
+import android.widget.TextView
 import com.example.studentcard.R
 
 class ThemeSwitchAnimator(
     private val root: View,
-    private val identity: View,
+    private val identity: TextView,
     private val settingsButton: View,
     private val settingsIcon: ImageView,
     private val track: FrameLayout,
