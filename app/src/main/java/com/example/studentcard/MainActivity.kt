@@ -1,8 +1,8 @@
 package com.example.studentcard
 
 import android.content.Intent
-import android.os.Bundle
 import android.os.Build
+import android.os.Bundle
 import android.view.MotionEvent
 import android.view.View
 import android.widget.FrameLayout
@@ -37,14 +37,17 @@ class MainActivity : android.app.Activity() {
         val portalArrow = findViewById<ImageView>(R.id.portalArrow)
 
         theme = ThemeSwitchAnimator(
-            findViewById(R.id.mainRoot), findViewById(R.id.pageTitle),
-            findViewById(R.id.portalLabel), findViewById(R.id.digitalIdentityLabel),
-            settingsButton, settingsIcon, themeSwitch, themeThumb,
-            findViewById(R.id.thumbIcon), findViewById(R.id.sunIcon), findViewById(R.id.moonIcon)
+            findViewById(R.id.mainRoot), findViewById(R.id.portalLabel),
+            findViewById(R.id.digitalIdentityLabel), settingsButton, settingsIcon,
+            themeSwitch, themeThumb, findViewById(R.id.thumbIcon),
+            findViewById(R.id.sunIcon), findViewById(R.id.moonIcon)
         ) { updateSystemBars(it) }
 
         portalButton.setOnClickListener {
             val expand = portalMenu.visibility != View.VISIBLE
+            portalMenu.animate().cancel()
+            portalArrow.animate().cancel()
+
             if (expand) {
                 portalMenu.visibility = View.VISIBLE
                 portalMenu.alpha = 0f
@@ -144,6 +147,7 @@ class MainActivity : android.app.Activity() {
         val page = if (dark) ThemeColors.darkPage else ThemeColors.lightPage
         window.statusBarColor = page
         window.navigationBarColor = page
+
         val lightFlags = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or
             if (Build.VERSION.SDK_INT >= 26) View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR else 0
         window.decorView.systemUiVisibility = if (dark) {
