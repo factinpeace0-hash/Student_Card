@@ -40,7 +40,7 @@ class MainActivity : android.app.Activity() {
         ) { updateSystemBars(it) }
 
         settings = SettingsNavigator(this, settingsIcon)
-        card = StudentCardBinder { findViewById(it) }
+        card = StudentCardBinder({ findViewById(it) }) { findViewById(R.id.studentCard) }
         student = Student(
             "Haseeb Gondal", "007", "UCP", "Computer Science",
             "ADP Computer Science", "3rd Semester", "2025-27"
