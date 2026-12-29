@@ -3,6 +3,7 @@
     <!-- APP -->
     <string name="app_name">Student Card</string>
     <string name="student_updated">Student card updated</string>
+    <string name="card_color_updated">Card color updated</string>
     <!-- VALIDATION -->
     <string name="form_error">&#x24D8;  This field can\'t be empty.</string>
     <!-- HOME SCREEN -->
