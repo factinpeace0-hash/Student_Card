@@ -16,6 +16,7 @@ import android.widget.Toast
 import com.example.studentcard.R
 import com.example.studentcard.Student
 import com.example.studentcard.theme.ThemeColors
+import kotlin.math.abs
 
 class StudentCardBinder(
     private val findText: (Int) -> TextView,
