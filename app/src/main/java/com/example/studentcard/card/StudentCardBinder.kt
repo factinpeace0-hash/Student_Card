@@ -5,25 +5,23 @@ import android.animation.AnimatorListenerAdapter
 import android.animation.ObjectAnimator
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
+import android.view.GestureDetector
 import android.view.MotionEvent
 import android.view.View
-import android.view.ViewConfiguration
 import android.view.animation.LinearInterpolator
 import android.widget.ImageView
 import android.view.animation.AccelerateDecelerateInterpolator
 import android.widget.TextView
+import android.widget.Toast
 import com.example.studentcard.R
 import com.example.studentcard.Student
 import com.example.studentcard.theme.ThemeColors
-import kotlin.math.abs
 
 class StudentCardBinder(
     private val findText: (Int) -> TextView,
     private val findCard: () -> View
 ) {
     private var colorIndex = 0
-    private var touchX = 0f
-    private var touchY = 0f
     private var isFlipping = false
 
     fun show(student: Student) {
@@ -34,33 +32,23 @@ class StudentCardBinder(
         card.background = cardBackground(colorIndex)
         card.cameraDistance = 12000 * card.resources.displayMetrics.density
 
-        card.setOnClickListener {
-            if (!isFlipping) {
-                val direction = if (touchX < card.width / 2f) -1f else 1f
-                flip(card, direction)
-            }
-        }
+        // A single tap is intentionally ignored; only a confirmed double tap flips the card.
+        val doubleTapDetector = GestureDetector(card.context,
+            object : GestureDetector.SimpleOnGestureListener() {
+                override fun onDown(event: MotionEvent) = true
 
-        // Handle taps at the card level while allowing ScrollView gestures to take over.
-        val touchSlop = ViewConfiguration.get(card.context).scaledTouchSlop
-        card.setOnTouchListener { view, event ->
-            when (event.actionMasked) {
-                MotionEvent.ACTION_DOWN -> {
-                    touchX = event.x
-                    touchY = event.y
-                    true
+                override fun onDoubleTap(event: MotionEvent): Boolean {
+                    if (!isFlipping) {
+                        val direction = if (event.x < card.width / 2f) -1f else 1f
+                        flip(card, direction)
+                    }
+                    return true
                 }
-
-                MotionEvent.ACTION_UP -> {
-                    val isTap = abs(event.x - touchX) <= touchSlop &&
-                        abs(event.y - touchY) <= touchSlop
-                    if (isTap) view.performClick()
-                    true
-                }
-
-                MotionEvent.ACTION_CANCEL -> true
-                else -> true
             }
+        )
+        card.setOnTouchListener { _, event ->
+            doubleTapDetector.onTouchEvent(event)
+            true
         }
     }
 
@@ -123,9 +111,19 @@ class StudentCardBinder(
                 }
             }
 
+            var cancelled = false
             addListener(object : AnimatorListenerAdapter() {
-                override fun onAnimationEnd(animation: Animator) = reset(card)
-                override fun onAnimationCancel(animation: Animator) = reset(card)
+                override fun onAnimationEnd(animation: Animator) {
+                    reset(card)
+                    if (!cancelled) {
+                        Toast.makeText(card.context, R.string.card_color_updated, Toast.LENGTH_SHORT).show()
+                    }
+                }
+
+                override fun onAnimationCancel(animation: Animator) {
+                    cancelled = true
+                    reset(card)
+                }
             })
             start()
         }
